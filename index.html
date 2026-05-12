@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>WebtoonHub</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:wght@400;600;700;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="logo">WebtoonHub</div>
+    <div class="nav-right">
+      <button class="wishlist-btn" id="wishlistToggleBtn">
+        ♡ My Wishlist <span class="wishlist-count" id="wCount">0</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-glow"></div>
+    <h1>Discover Your Next<br><span>Webtoon Obsession</span></h1>
+    <p>Browse hundreds of webtoons by genre, search your favorites, and build your reading list.</p>
+    <div class="search-wrap">
+      <input class="search-input" id="searchInput" type="text"
+        placeholder="Search for webtoons, genres, or creators…"/>
+      <button class="search-btn" id="searchBtn">Search</button>
+    </div>
+  </section>
+
+  <!-- GENRES -->
+  <div class="genres-wrap" id="genresWrap"></div>
+
+  <!-- MAIN -->
+  <main>
+    <div class="section-header">
+      <h2 id="sectionTitle">All Webtoons</h2>
+      <span class="result-count" id="resultCount">0 titles</span>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div class="no-results" id="noResults" style="display:none">
+      <div class="emoji">🔍</div>
+      <h3>No webtoons found</h3>
+      <p>Try a different genre or search term.</p>
+    </div>
+  </main>
+
+  <!-- MODAL -->
+  <div class="modal-bg" id="modalBg">
+    <div class="modal" id="modal">
+      <div class="modal-hero" id="modalHero">
+        <img id="modalCover" class="modal-cover" src="" alt=""/>
+        <div class="modal-hero-overlay"></div>
+        <button class="close-btn" id="modalCloseBtn">✕</button>
+        <div class="modal-hero-info">
+          <img id="modalThumb" class="modal-thumb" src="" alt=""/>
+          <div class="modal-title-block">
+            <span class="modal-genre" id="modalGenre"></span>
+            <div class="modal-title" id="modalTitle"></div>
+            <div class="modal-author" id="modalAuthor"></div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-body">
+        <div class="modal-stats">
+          <div class="stat"><div class="stat-val" id="mRating">-</div><div class="stat-lbl">Rating</div></div>
+          <div class="stat"><div class="stat-val" id="mEps">-</div><div class="stat-lbl">Episodes</div></div>
+          <div class="stat"><div class="stat-val" id="mViews">-</div><div class="stat-lbl">Views</div></div>
+          <div class="stat"><div class="stat-val" id="mStatus">-</div><div class="stat-lbl">Status</div></div>
+        </div>
+        <div class="modal-section-title">Synopsis</div>
+        <div class="modal-desc" id="mDesc"></div>
+        <div class="modal-section-title">Episodes</div>
+        <div class="ep-list" id="mEpList"></div>
+        <div class="modal-actions">
+          <button class="btn-primary" id="mReadBtn">▶ Start Reading</button>
+          <button class="btn-secondary" id="mWishBtn">♡ Wishlist</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WISHLIST PANEL -->
+  <div class="wishlist-panel" id="wishlistPanel">
+    <div class="wishlist-header">
+      <h2>♡ My Wishlist</h2>
+      <button class="close-btn" id="wishlistCloseBtn" style="position:relative;top:auto;right:auto">✕</button>
+    </div>
+    <div class="wishlist-items" id="wishlistItems"></div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <!-- JS MODULES -->
+  <script type="module" src="js/app.js"></script>
+
+</body>
+</html>
